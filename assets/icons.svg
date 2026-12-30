@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="github" viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    <path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.1.82-.26.82-.58l-.02-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.32.47-2.39 1.24-3.23-.12-.31-.54-1.53.12-3.19 0 0 1.01-.32 3.3 1.23a11.55 11.55 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.19.77.84 1.24 1.91 1.24 3.23 0 4.61-2.81 5.62-5.48 5.92.43.37.81 1.1.81 2.22l-.02 3.29c0 .32.22.69.83.57A12 12 0 0 0 12 .3Z"/>
+  </symbol>
+  <symbol id="star" viewBox="0 0 24 24">
+    <path d="m12 2 3.18 6.51 7.16 1.02-5.18 5.05 1.23 7.12L12 18.32 5.61 21.7l1.23-7.12-5.18-5.05 7.16-1.02Z"/>
+  </symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6 6 6-6-6-6"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24">
+    <path d="M12 2v13m-5-5 5 5 5-5M3 15.5v3A2.5 2.5 0 0 0 5.5 21h13a2.5 2.5 0 0 0 2.5-2.5v-3"/>
+  </symbol>
+  <symbol id="headphones" viewBox="0 0 32 32" stroke-width="2.8">
+    <path d="M3.5 21v-5.5a12.5 12.5 0 0 1 25 0V21"/>
+    <g fill="currentColor" stroke="none">
+      <rect x="2.1" y="15" width="9.4" height="13.5" rx="4"/>
+      <rect x="20.5" y="15" width="9.4" height="13.5" rx="4"/>
+    </g>
+  </symbol>
+  <symbol id="shield" viewBox="0 0 24 24">
+    <path d="M12 2c3 2 6.1 3 9 3v6.2c0 5.5-4.1 8.6-9 11-4.9-2.4-9-5.5-9-11V5c2.9 0 6-1 9-3Z"/>
+    <path d="m8.5 11.7 2.5 2.5 4.8-5"/>
+  </symbol>
+  <symbol id="sliders" viewBox="0 0 24 24">
+    <path d="M4 3v9m0 5v4m8-18v4m0 5v9m8-18v11m0 5v2"/>
+    <circle cx="4" cy="14.5" r="2.5"/><circle cx="12" cy="9.5" r="2.5"/><circle cx="20" cy="16.5" r="2.5"/>
+  </symbol>
+  <symbol id="cloud" viewBox="0 0 24 24">
+    <path d="M5.7 17.5a5 5 0 0 1-.2-9.9 6.6 6.6 0 0 1 12.9 1.2 4.4 4.4 0 0 1 0 8.7M12 12v10m-4-4 4 4 4-4"/>
+  </symbol>
+  <symbol id="layers" viewBox="0 0 24 24">
+    <path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
+  </symbol>
+  <symbol id="moon" viewBox="0 0 24 24">
+    <path d="M21.6 14A9.8 9.8 0 0 1 10 2.4 9.8 9.8 0 1 0 21.6 14ZM18 2v6m-3-3h6"/>
+  </symbol>
+  <symbol id="palette" viewBox="0 0 24 24">
+    <path d="M12 2a10 10 0 0 0 0 20c2 0 2.7-1.2 1.9-3S12.7 15 16 15h2a4 4 0 0 0 4-4c0-5-4.4-9-10-9Z"/>
+    <path stroke-width="3" d="M6.7 13h.1m1.5-5h.1m4.8-1.5h.1m4 3h.1"/>
+  </symbol>
+  <symbol id="sync" viewBox="0 0 24 24">
+    <path d="M3 10a9.2 9.2 0 0 1 16-4l2 2m-6 0h6V2M21 14a9.2 9.2 0 0 1-16 4l-2-2m6 0H3v6"/>
+  </symbol>
+</svg>

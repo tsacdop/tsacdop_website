@@ -1,135 +1,299 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/2.0.2/anime.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tsacdop — Open-source podcast player for Android</title>
+    <meta name="description" content="Listen to podcasts with Tsacdop, a free, open-source Android player. Organize shows, download episodes and tune playback to your liking.">
+    <link rel="icon" href="assets/favicon.png">
+    <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style/style.css">
-    <title>Tsacdop</title>
+    <script src="js/index.js" defer></script>
 </head>
-
-<body>
-    <header class="shadow w-full fixed ">
-        <nav class="flex flex-row justify-between py-4 backdrop-filter backdrop-blur px-8">
-            <ul class="flex flex-row justify-items-center">
-                <li class="mr-8 text-xl tracking-wider text-green-400" id="logo">TSACDOP</li>
-                <!-- <li><a class="m-8 text-xl">Erutaef</a></li>
-                <li><a class="m-8 text-xl">Golegnahc</a></li> -->
-            </ul>
-            <ul class="flex flex-row justify-items-center">
-                <iframe
-                    src="https://ghbtns.com/github-btn.html?user=stonega&repo=tsacdop&type=star&count=true&size=large"
-                    frameborder="0" scrolling="0" width="150" height="30" title="GitHub"></iframe>
-            </ul>
-        </nav>
+<body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="header">
+        <div class="wrap header-inner">
+            <a class="brand" href="#top" aria-label="Tsacdop home">
+                <img src="assets/icons/Icon-192.png" width="40" height="40" alt="">
+                <span aria-hidden="true">Tsacdop</span>
+            </a>
+            <button class="menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav" hidden>
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg>
+            </button>
+            <nav id="nav" aria-label="Main">
+                <a href="#features">Features</a>
+                <a href="#changelog">Changelog</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+            <a class="github" href="https://github.com/tsacdop/tsacdop">
+                <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>
+                <span>Star on GitHub</span>
+                <span class="stars" title="GitHub stars on December 30, 2026">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#star"/></svg>
+                    <span id="star-count">531</span><span class="sr-only"> stars</span>
+                </span>
+            </a>
+        </div>
     </header>
-    <main class="max-w-6xl mx-auto px-4 sm:px-8">
-        <!-- <lottie-player src="https://assets4.lottiefiles.com/packages/lf20_r6kxufax.json" background="transparent"
-            speed="0.5" class="visible md:visible w-4/12 object-covor lottie" autoplay>
-        </lottie-player> -->
-        <section class="py-32">
-            <span
-                class="text-7xl decoration-slice bg-gradient-to-r from-green-400 to-blue-500 bg-clip-text text-transparent"
-                style="font-family: 'Montserrat', sans-serif;">Tsacdop</span>
-            <p class="text-2xl py-4">Enjoy podcast with Tsacdop, an open source podcast
-                app
-                build with Flutter.</p>
-            <div class="mt-4 flex flex-col md:flex-row">
-                <a
-                    href='https://play.google.com/store/apps/details?id=com.stonegate.tsacdop&hl=en_US&gl=US&pcampaignid=pcampaignidMKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1'><img />
-                    <img class="object-cover h-24" alt='Get it on Google Play'
-                        src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png' /></a>
-                <a href='https://f-droid.org/en/packages/com.stonegate.tsacdop/'><img />
-                    <img class="object-cover h-24" alt='Get it on F-Droid' src='assets/fdroid.png' /></a>
+
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-inner">
+                <div class="intro">
+                    <a class="news" href="#changelog">
+                        <span class="dot"></span>New in v1.0.5
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#arrow"/></svg>
+                    </a>
+                    <h1 id="hero-title">Your podcasts,<br><span>your way.</span></h1>
+                    <p>Tsacdop is a free, open-source podcast player for Android. No ads, no tracking, just listening.</p>
+                    <div class="downloads">
+                        <a class="button primary" href="https://f-droid.org/en/packages/com.stonegate.tsacdop/">
+                            <img src="assets/fdroid-icon.png" width="26" height="26" alt="">
+                            Get it on F-Droid
+                        </a>
+                        <a class="button" href="https://github.com/tsacdop/tsacdop/releases/latest" title="Download the latest APK from GitHub">
+                            <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#download"/></svg>
+                            Download APK
+                        </a>
+                    </div>
+                </div>
+
+                <div class="stage">
+                    <svg class="waves" aria-hidden="true" viewBox="0 0 900 480" preserveAspectRatio="none">
+                        <defs>
+                            <linearGradient id="spectrum" x1="0" y1="0" x2="1" y2="0">
+                                <stop stop-color="#22d9ad" stop-opacity="0"/>
+                                <stop offset=".23" stop-color="#20dcae"/>
+                                <stop offset=".49" stop-color="#15c8db"/>
+                                <stop offset=".73" stop-color="#4c97ff"/>
+                                <stop offset="1" stop-color="#798eff"/>
+                            </linearGradient>
+                        </defs>
+                        <g fill="none" stroke="url(#spectrum)"></g>
+                    </svg>
+                    <span class="spark spark-one" aria-hidden="true"></span>
+                    <span class="spark spark-two" aria-hidden="true"></span>
+                    <span class="spark spark-three" aria-hidden="true"></span>
+
+                    <a class="phone" href="assets/tsacdop-home.webp" aria-label="View the full-size Tsacdop home screen">
+                        <img class="screen" src="assets/tsacdop-home.webp" width="1080" height="2424"
+                            alt="Tsacdop home screen with podcast subscriptions, recent episodes and the option to continue listening"
+                            fetchpriority="high">
+                    </a>
+
+                    <div class="float headphones" aria-hidden="true">
+                        <svg class="icon"><use href="assets/icons.svg#headphones"/></svg>
+                    </div>
+                    <div class="float equalizer" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
             </div>
         </section>
-        <section class="flex flex-col lg:flex-row space-y-8 lg:space-y-0 lg:space-x-8 justify-center pb-20 z-10">
-            <div class="w-full lg:w-80 flex-1 h-64 bg-green-400 p-8 rounded-lg">
-                <h3 class="text-3xl text-white">👋 Unique design</h3>
-                <p class="text-xl text-gray-100 pt-8">Tsacdop provides a totally different and unique design than other
-                    podcast players. </p>
+
+        <section class="wrap features" id="features" aria-label="Features">
+            <div class="highlights">
+                <article class="privacy">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#shield"/></svg>
+                    <h2>Private by design</h2>
+                    <p>Your subscriptions and listening history stay on your device. No account required.</p>
+                </article>
+                <article class="playback">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sliders"/></svg>
+                    <h2>Smarter playback</h2>
+                    <p>Set your speed, skip silent pauses and boost quiet voices. Pick up where you left off.</p>
+                </article>
+                <article class="offline">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#cloud"/></svg>
+                    <h2>Listen offline</h2>
+                    <p>Download new episodes automatically and clear old ones to make room for more.</p>
+                </article>
             </div>
-            <div class="w-full lg:w-80 flex-1 h-64 bg-blue-400 p-8 rounded-lg">
-                <h3 class="text-3xl text-white">💛 Privacy friendly</h3>
-                <p class="text-xl text-gray-100 pt-8">Since it's free and open-source, anyone can check that Tsacdop
-                    doesn't track the user.</p>
-            </div>
-            <div class="w-full lg:w-80 flex-1 h-64 bg-green-400 p-8 rounded-lg">
-                <h3 class="text-3xl text-white">✨ Featureful</h3>
-                <p class="text-xl text-gray-100 pt-8">A lot of features are waiting for you to discover.</p>
+
+            <div class="more-features">
+                <div class="section-heading">
+                    <h2>Make it yours.</h2>
+                    <p>From the first show you follow to the last episode before bed.</p>
+                </div>
+                <div class="feature-list">
+                    <article>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#layers"/></svg>
+                        <h3>Groups &amp; playlists</h3>
+                        <p>Group shows by topic or build a playlist for your commute.</p>
+                    </article>
+                    <article>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#moon"/></svg>
+                        <h3>Sleep timer</h3>
+                        <p>Choose when to stop or fall asleep to the end of an episode.</p>
+                    </article>
+                    <article>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#palette"/></svg>
+                        <h3>Custom themes</h3>
+                        <p>Switch to dark mode and pick your favorite accent color.</p>
+                    </article>
+                    <article>
+                        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#sync"/></svg>
+                        <h3>Easy transfers</h3>
+                        <p>Take your subscriptions anywhere with OPML import and export.</p>
+                    </article>
+                </div>
             </div>
         </section>
-        <section>
-            <div class="text-3xl py-2">
-                <h3 class="inline shadow-inner"
-                    style="box-shadow: inset 0 -0.125em 0 0 #fff, inset 0 -0.375em 0 0 rgb(121 222 219 / 40%);">A&Q
-                </h3>
-            </div>
-            <h4 class="text-2xl text-green-400 py-2">How to manage podcasts with group?</h4>
-            <div class="text-xl">
-                <p>The default group is home when subscribe a new podcast, home group can not be deleted, you can
-                    create new groups and move podcast to a new group, each podcast can be added to multi groups,
-                    podcasts in the group will be moved to home group if you delete it.</p>
-            </div>
-            <h4 class="text-2xl text-green-400 py-2">How to subscribe podcast?</h4>
-            <div class="text-xl">
-                <p>You can tap add button on topleft corner of home page, then search
-                    podacast title or rss link, you could find the podcast, or you can import OMPL
-                    file.</p>
+
+        <section class="history" id="changelog" aria-labelledby="history-title">
+            <div class="wrap split">
+                <div class="section-heading">
+                    <h2 id="history-title">Changelog</h2>
+                    <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases">
+                        All releases on GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg>
+                    </a>
+                </div>
+                <div class="entries">
+                    <details open>
+                        <summary><span>v1.0.5</span><time datetime="2026-12-30">Dec 30, 2026</time></summary>
+                        <div>
+                            <h3>New controls</h3>
+                            <ul>
+                                <li>Resize text and icons independently in Appearance settings.</li>
+                                <li>Choose whether reconnecting headphones resumes playback.</li>
+                                <li>Pause listening history or clear listening, subscription and search histories separately or together.</li>
+                            </ul>
+                            <h3>Fixes &amp; improvements</h3>
+                            <ul>
+                                <li>Prevent duplicate episodes after feed refreshes, even when audio URLs change. Improve RSS parsing and searches during startup.</li>
+                                <li>Play downloads with special characters in their filenames and correctly finish the last episode in the queue.</li>
+                                <li>Export standard OPML 2.0 files while keeping older Tsacdop imports compatible.</li>
+                                <li>Start up and refresh feeds faster, use less memory for artwork and refine the player, layouts and theme colors.</li>
+                                <li>Clarify how automatic downloads differ from caching streamed audio.</li>
+                            </ul>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.5">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v1.0.4</span><time datetime="2026-10-29">Oct 29, 2026</time></summary>
+                        <div>
+                            <ul>
+                                <li>Sort downloads by date, episode title or podcast name. Resume your last session from the home screen.</li>
+                                <li>Fix Android storage checks, download progress and completion updates, deletion and storage totals. Shorten the progress badge animation.</li>
+                                <li>Fix early searches and outdated results. Clear the saved session when playback finishes.</li>
+                                <li>Retire gpodder.net sync and Google Play distribution. Install from F-Droid or GitHub.</li>
+                            </ul>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.4">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v1.0.3</span><time datetime="2026-09-26">Sep 26, 2026</time></summary>
+                        <div>
+                            <p>Keep podcasts playing at a lower volume during brief interruptions like navigation prompts.</p>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.3">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v1.0.2</span><time datetime="2026-09-04">Sep 4, 2026</time></summary>
+                        <div>
+                            <p>Fix the About screen layout, report the installed version correctly, tidy up tab dividers and distinguish F-Droid builds by processor architecture.</p>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.2">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v1.0.1</span><time datetime="2026-09-01">Sep 1, 2026</time></summary>
+                        <div>
+                            <p>Bug fixes.</p>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.1">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v1.0.0-beta</span><time datetime="2026-08-30">Aug 30, 2026</time></summary>
+                        <div>
+                            <p>Introduce Material You styling and null safety, update the audio service and refresh dependencies.</p>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v1.0.0-beta">View release ↗</a>
+                        </div>
+                    </details>
+                    <details>
+                        <summary><span>v0.6.0</span><time datetime="2021-02-27">Feb 27, 2021</time></summary>
+                        <div>
+                            <p>Play a local folder as a playlist, hide the new episode indicator for individual shows, reduce memory usage and add a link to the Reddit community.</p>
+                            <a class="text-link" href="https://github.com/tsacdop/tsacdop/releases/tag/v0.6.0">View release ↗</a>
+                        </div>
+                    </details>
+                </div>
             </div>
         </section>
-        <section>
-            <!-- <div class="text-3xl py-2 mt-4">
-                <div class="inline shadow-inner"
-                    style="box-shadow: inset 0 -0.125em 0 0 #fff, inset 0 -0.375em 0 0 rgb(121 222 219 / 40%);">
-                    Golegnahc</div>
-            </div> -->
-            <div class="py-2 text-2xl text-green-400">2021/02/27<span
-                    class="px-3 py-1 ml-2 inline text-sm text-light align-middle"><a
-                        href="https://github.com/stonega/tsacdop/releases/tag/v0.6.0">v0.6.0</a></span>
+
+        <section class="wrap split faq" id="faq" aria-labelledby="faq-title">
+            <div class="section-heading">
+                <h2 id="faq-title">FAQ</h2>
+                <a class="text-link" href="https://github.com/tsacdop/tsacdop/issues">
+                    Get help on GitHub <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#external"/></svg>
+                </a>
             </div>
-            <ul class="list-disc list-inside">
-                <li class="text-xl py-2">Load local folder as playlist.</li>
-                <li class="text-xl py-2">Option to always hide new mark for podcast.</li>
-                <li class="text-xl py-2">Memory use reduced a lot.</li>
-                <li class="text-xl py-2">Add reddit channel link.</li>
-            </ul>
+            <div class="entries">
+                <details>
+                    <summary>Where can I get Tsacdop?</summary>
+                    <div>
+                        <p>Install via <a href="https://f-droid.org/en/packages/com.stonegate.tsacdop/">F-Droid</a> to get updates through its client, or install an APK from <a href="https://github.com/tsacdop/tsacdop/releases/latest">GitHub</a> and update manually. Google Play distribution has ended.</p>
+                        <p>Switching between builds may require an uninstall because F-Droid signs its own builds. Export your subscriptions and back up your settings first. Uninstalling removes local app data.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Which APK should I download?</summary>
+                    <div>
+                        <p>Choose <b>arm64-v8a</b> for most modern Android phones, <b>armeabi-v7a</b> for older 32-bit ARM devices or <b>x86_64</b> for compatible Intel or AMD devices and emulators.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do I subscribe to a podcast?</summary>
+                    <div>
+                        <p>Tap the add button on the home screen. Search for a show by name or paste its RSS feed address, open the result and subscribe.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Can I bring subscriptions from another app?</summary>
+                    <div>
+                        <p>Export an OPML file from your current player, then import it into Tsacdop. You can also export your subscriptions from Tsacdop to move them to another device.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>How do podcast groups work?</summary>
+                    <div>
+                        <p>New subscriptions start in Home. Create a group for each topic and add a show to as many groups as you like. Deleting a group moves its shows back to Home, which always stays available.</p>
+                    </div>
+                </details>
+                <details>
+                    <summary>Why is it called Tsacdop?</summary>
+                    <div><p>Read “podcast” backwards. Try hovering over the Tsacdop name at the top of this page.</p></div>
+                </details>
+            </div>
         </section>
     </main>
+
     <footer>
-        <div class="w-full bg-gray-100 mt-12 px-8">
-            <div class="mx-auto flex flex-col md:flex-row justify-center py-8 space-y-4 md:space-x-4 md:space-y-0">
-                <a class="ring-2 ring-green-400 ring-opacity-50 ring-inset flex hover:bg-green-300 hover:ring-0 rounded-full py-2 px-4 flex-row justify-items-center text-gray-600"
-                    target="_blank" href="https://twitter.com/tsacdop">
-                    <img class="object-cover w-6 mr-2" src="assets/twitter.svg" alt="Twitter">
-                    @tsacdop
-                </a>
-                <a class="ring-2 ring-red-400 ring-opacity-50 ring-inset flex hover:bg-red-300 hover:ring-0 rounded-full py-2 px-4 flex-row justify-items-center text-gray-600"
-                    target="_blank" href="https://reddit.com/r/Tsacdop"><img class="object-cover w-6 mr-2"
-                        src="assets/reddit.png" alt="Reddit">
-                    /r/Tsacdop
-                </a>
-                <a class="ring-2 ring-yellow-400 ring-opacity-50 ring-inset flex hover:bg-yellow-300 hover:ring-0 rounded-full py-2 px-4 flex-row justify-items-center text-gray-600"
-                    target="_blank" href="https://www.buymeacoffee.com/stonegate"><img class="object-cover h-6 mr-2"
-                        src="assets/buymeacoffee.png" alt="Reddit">
-                    Buy me a coffee
-                </a>
+        <div class="wrap">
+            <div class="footer-main">
+                <div>
+                    <a class="brand" href="#top"><img src="assets/icons/Icon-192.png" width="40" height="40" alt="">Tsacdop</a>
+                    <p>Free and open source. Built with Flutter.</p>
+                </div>
+                <div>
+                    <h3>Project</h3>
+                    <a href="https://github.com/tsacdop/tsacdop">Source code</a>
+                    <a href="https://github.com/tsacdop/tsacdop/issues/new">Report an issue</a>
+                    <a href="https://www.buymeacoffee.com/stonegate">Buy me a coffee</a>
+                </div>
+                <div>
+                    <h3>Community</h3>
+                    <a href="https://reddit.com/r/Tsacdop">Reddit</a>
+                    <a href="https://twitter.com/tsacdop">X / Twitter</a>
+                    <a href="mailto:tsacdop.app@gmail.com">Email</a>
+                </div>
             </div>
-            <div class="mx-auto text-center py-2 text-gray-400">Thanks to those who helped to improve the app, who
-                bought me coffees, flutter and flutter plugins developers!</div>
-            <div class="mx-auto text-center text-gray-400 pb-4"><a class="pr-4" href="privacy.html">Privacy
-                    Policy</a>tsacodp.app
-                ©2022</div>
+            <div class="footer-bottom">
+                <span>© 2026 Tsacdop</span>
+                <a href="privacy.html">Privacy policy</a>
+                <a href="https://github.com/tsacdop/tsacdop/blob/main/LICENSE">GPL v3</a>
+            </div>
         </div>
     </footer>
-    <script src="js/index.js"></script>
 </body>
-
 </html>
